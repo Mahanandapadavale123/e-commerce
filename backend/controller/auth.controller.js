@@ -144,10 +144,18 @@ const refreshToken = async (req, res) => {
 
 
 
+const getProfile = async (req, res) => {
+  try {
+    res.json(req.user);
+  } catch (error) {
+    res.status(500).json({ message: "Internal Server Error", error: error.message });
+  }
+};
+
 export default {
   signup,
   login,
   logout,
   refreshToken,
-  
+  getProfile,
 };
